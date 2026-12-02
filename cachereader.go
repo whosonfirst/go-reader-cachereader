@@ -42,14 +42,7 @@ const (
 var lastReadMap *sync.Map
 
 func init() {
-
-	ctx := context.Background()
-	err := reader.RegisterReader(ctx, "cachereader", NewCacheReader)
-
-	if err != nil {
-		panic(err)
-	}
-
+	reader.MustRegisterReader(context.Background(), "cachereader", NewCacheReader)
 	lastReadMap = new(sync.Map)
 }
 
